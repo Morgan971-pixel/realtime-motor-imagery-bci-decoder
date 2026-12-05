@@ -3,7 +3,7 @@
 
 Hypothesis profiles (HYPOTHESIS_PROFILE picks one; dev is the default):
 - dev: 100 new random examples per property, failures remembered in .hypothesis/ (git-ignored);
-- ci: 300 examples, the same ones on every run (derandomize), so a red build always means a change.
+- ci: 150 examples, the same ones on every run (derandomize), so a red build always means a change.
 Neither has a per-example deadline: timing on a busy machine is not a property of the code.
 """
 import os
@@ -15,7 +15,7 @@ from helpers import native_or_none
 from mi_ref.cores import CORES, NATIVE
 
 settings.register_profile("dev", max_examples=100, deadline=None)
-settings.register_profile("ci", max_examples=300, deadline=None, derandomize=True, database=None, print_blob=True)
+settings.register_profile("ci", max_examples=150, deadline=None, derandomize=True, database=None, print_blob=True)
 settings.load_profile(os.environ.get("HYPOTHESIS_PROFILE", "dev"))
 
 

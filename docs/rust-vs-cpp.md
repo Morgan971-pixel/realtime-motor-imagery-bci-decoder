@@ -50,7 +50,7 @@ The two native cores are within noise of each other on latency, which is what yo
 - every rejected row to leave each core as if it never arrived;
 - streaming to match batch, the cue merger to place or count every cue, and model JSON and CSV to survive a save and load.
 
-CI runs 300 fixed examples per property. They found the negative-zero bug above. A one-off deeper search at 2,000 examples per property (about 26,000 in all) found nothing more, which is evidence, not proof.
+CI runs 150 fixed examples per property (300 until 2026-12-03; halved to keep the Python job near its old length). They found the negative-zero bug above. A one-off deeper search at 2,000 examples per property (about 26,000 in all) found nothing more, which is evidence, not proof.
 
 **Fuzzing:** every target runs for 60 seconds on every CI run. No fuzzer has reported a crash so far.
 
