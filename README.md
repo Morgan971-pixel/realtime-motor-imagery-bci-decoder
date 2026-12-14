@@ -52,6 +52,8 @@ Each decision filters the 8 channels into four frequency bands with causal filte
 
 The whole system, the live path step by step, and module maps of the Python package and both native cores: [docs/architecture.md](docs/architecture.md).
 
+The Rust core also compiles to WebAssembly and decodes in a web browser, with the same decisions as the native build ([docs/wasm.md](docs/wasm.md)).
+
 ## Privacy
 
 Recordings of BCIS members never enter this repository. A pre-commit hook and a CI check refuse data files, and a release test refuses private paths and personal addresses. Everything in `golden/` is synthetic; public data is downloaded on demand (`public-data/` is git-ignored). Club results appear only as aggregate numbers, and the recorder and train commands refuse to write inside the repository.

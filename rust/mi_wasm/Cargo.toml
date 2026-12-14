@@ -1,0 +1,17 @@
+[package]
+name = "mi_wasm"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.80"
+description = "WebAssembly wrapper around mi_core for the in-browser demo"
+license = "MIT"
+publish = false
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+mi_core = { path = "../mi_core" }
+# Pinned to the installed wasm-bindgen CLI: the CLI refuses a mismatched schema version.
+wasm-bindgen = "=0.2.130"
+js-sys = "=0.3.107"

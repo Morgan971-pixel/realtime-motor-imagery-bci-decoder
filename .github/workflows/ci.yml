@@ -105,6 +105,24 @@ jobs:
           cd python
           HYPOTHESIS_PROFILE=ci REQUIRE_CORES=mi_core,mi_core_cpp REQUIRE_PUBLIC_DATA=1 REQUIRE_LSL=1 pytest -q
 
+      # The browser build (rust/mi_wasm, docs/wasm.md): mi_core compiled to WebAssembly must make the
+      # same decisions as native mi_core, on the synthetic golden stream and on real EEG (a model
+      # trained on public person 1's runs 4 and 8, decoding run 12). The CLI is cached by version.
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cargo/bin/wasm-bindgen
+          key: wasm-bindgen-cli-0.2.130-${{ runner.os }}
+      - name: WebAssembly build decides like native mi_core
+        run: |
+          rustup target add wasm32-unknown-unknown
+          command -v wasm-bindgen > /dev/null || cargo install wasm-bindgen-cli --version 0.2.130 --locked
+          . .venv/bin/activate
+          bash rust/mi_wasm/build.sh
+          node rust/mi_wasm/tests/parity.mjs
+          python -m mi_ref.train public-data/eegmmidb/subject001/session004/S001R04.csv \
+            public-data/eegmmidb/subject001/session008/S001R08.csv --fs 160 --out "$RUNNER_TEMP/s001_model.json"
+          node rust/mi_wasm/tests/parity.mjs "$RUNNER_TEMP/s001_model.json" public-data/eegmmidb/subject001/session012/S001R12.csv
+
       # Stable steps are done: installing nightly below also makes it rustup's default.
       - uses: dtolnay/rust-toolchain@master
         with:
